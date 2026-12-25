@@ -2,6 +2,7 @@
 data/raw/*.csv
 data/raw/.ipynb_checkpoints/
 data/processed/train.csv
+data/processed/*.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
