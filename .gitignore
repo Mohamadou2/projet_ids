@@ -1,3 +1,8 @@
+# Datasets volumineux
+data/raw/*.csv
+data/raw/.ipynb_checkpoints/
+data/processed/train.csv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
