@@ -49,6 +49,7 @@ Le script `src/02_clean_split.py` applique le protocole suivant :
 | **TEST (20 %)** | 55 088 | 25 603 | 390 | 81 081 |
 
 ---
+<img width="1050" height="675" alt="01_class_distribution" src="https://github.com/user-attachments/assets/b34e7bc5-029f-42b7-8d16-a86964456e91" />
 
 ## 3. Gestion du déséquilibre et sélection de variables
 
@@ -83,6 +84,7 @@ Trois familles d'algorithmes ont été comparées avec une validation croisée s
 | **LogisticRegression** | 0.6236 ± 0.0003 | 0.6239 | 0.6543 | 0.9122 | 0.2628 (14 478/55 088) | 17.23 s | **0.0188 s** |
 
 ---
+<img width="1350" height="600" alt="05_model_comparison" src="https://github.com/user-attachments/assets/533ad71b-6c7d-4efc-9b57-edd8894489fd" />
 
 ## 5. Évaluation orientée sécurité
 
@@ -92,6 +94,8 @@ En sécurité réseau, une précision globale (*accuracy*) élevée peut masquer
 - **`BENIGN`** : précision 0.9998, rappel 0.9993, F1 0.9995 (38 faux positifs sur 55 088 flux normaux, soit **0,07 %**).
 - **`Bot`** : précision 0.9147, rappel 0.9897, F1 0.9507 (**386 détectés sur 390**, 4 faux négatifs et 36 `BENIGN` classés `Bot`).
 - **`DDoS`** : précision 0.9999, rappel 0.9997, F1 0.9998 (**25 595 détectés sur 25 603**, 8 faux négatifs).
+
+<img width="900" height="750" alt="02_confusion_matrix_rf" src="https://github.com/user-attachments/assets/0021c029-07b7-484c-a5f1-f5992685e71e" />
 
 ### 5.2 Régression Logistique (inexploitable en SOC)
 Bien que son rappel sur `Bot` atteigne **1.0000** (390/390) et son inférence soit la plus rapide (0.0188 s), sa précision sur `Bot` chute à **0.0299** à cause de **12 643 flux normaux** classés `Bot` et **1 835** classés `DDoS`. Ce taux de faux positifs de **26,28 %** provoquerait une saturation immédiate des analystes.
@@ -106,6 +110,7 @@ La courbe Précision-Rappel (PR-AUC) est particulièrement adaptée aux classes 
 - **`Bot`** : `0.9535`
 - **`DDoS`** : `1.0000`
 - **Macro** : **`0.9845`**
+<img width="1050" height="750" alt="03_pr_curves_rf" src="https://github.com/user-attachments/assets/827e6e3c-874b-42a5-a61b-9af89223f6d3" />
 
 ---
 
@@ -138,6 +143,7 @@ Pour vérifier que le modèle ne repose pas uniquement sur le port de destinatio
 - **Impact opérationnel** : dans un réseau de grande taille traitant des millions de flux par heure, même un FPR de 0,07 % génère un volume d'alertes non négligeable nécessitant une corrélation ou un filtrage supplémentaire.
 
 ---
+<img width="1200" height="750" alt="04_feature_importances_rf" src="https://github.com/user-attachments/assets/44e61ef7-1a56-4eba-9a62-9852af84a8ed" />
 
 ## 7. Proposition de déploiement dans un réseau réel
 
