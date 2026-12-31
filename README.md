@@ -1,6 +1,8 @@
 # projet_ids
 
-Système de Détection d'Intrusions (IDS) Multi-classes — CIC-IDS2017Ce dépôt contient l'ensemble du code et de la documentation réalisés dans le cadre du projet de TP Machine Learning pour la sécurité des réseaux (Sujet 1 : IDS multi-classes).L'objectif est de concevoir, entraîner, évaluer et auditer un modèle capable de distinguer le trafic légitime (BENIGN) de deux familles d'attaques (DDoS et Bot) à partir d'un sous-ensemble du jeu de données CIC-IDS2017.📁 Structure du dépôtprojet_ids/
+Système de Détection d'Intrusions (IDS) Multi-classes — CIC-IDS2017Ce dépôt contient l'ensemble du code et de la documentation réalisés dans le cadre du projet de TP Machine Learning pour la sécurité des réseaux (Sujet 1 : IDS multi-classes).L'objectif est de concevoir, entraîner, évaluer et auditer un modèle capable de distinguer le trafic légitime (BENIGN) de deux familles d'attaques (DDoS et Bot) à partir d'un sous-ensemble du jeu de données CIC-IDS2017.
+
+📁 Structure du dépôtprojet_ids/
 ├── data/
 │   ├── raw/                  # Fichiers CSV bruts CIC-IDS2017 (non versionnés)
 │   └── processed/            # Fichiers train.csv et test.csv générés (non versionnés)
@@ -13,6 +15,9 @@ Système de Détection d'Intrusions (IDS) Multi-classes — CIC-IDS2017Ce dépô
 ├── rapport/                  # Rapport final du projet
 ├── .gitignore                # Exclut les gros fichiers CSV et fichiers temporaires
 └── README.md
+
+
+
 ⚙️ Prérequis et installationEnvironnement Anaconda / Python 3.11 :conda create -n ids_ml python=3.11 -y
 conda activate ids_ml
 conda install pandas numpy scikit-learn matplotlib seaborn jupyter imbalanced-learn -y
@@ -27,4 +32,14 @@ python3 src/03_train_eval.py
 
 # 4. Calculer la PR-AUC, les importances et lancer l'audit d'ablation (sans Destination Port)
 python3 src/04_audit_pr_auc.py
-📊 Résumé des résultats (jeu de TEST : 81 081 flux)Après suppression de 11 249 doublons exacts et 128 lignes avec valeurs NaN/inf, le jeu final contient 405 401 flux (BENIGN : 275 439, DDoS : 128 014, Bot : 1 948).ModèleF1-macro (CV)F1-macro (TEST)Rappel BotFPR (BENIGN)Temps d'inférenceRandomForest0.97690.98340.98970.0007 (38)0.2571 sMLP0.90080.91070.64360.0023 (125)0.2604 sLogisticRegression0.62360.62391.00000.2628 (14 478)0.0188 sPR-AUC macro (RandomForest) : 0.9845 (BENIGN : 0.9999, Bot : 0.9535, DDoS : 1.0000).Audit anti-raccourci : le retrait de Destination Port (variable n°1 en importance) maintient un rappel Bot de 0.9923.📚 RéférencesSharafaldin, I., Lashkari, A. H., & Ghorbani, A. A. (2018). Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (CIC-IDS2017, UNB).Documentation officielle : scikit-learn, pandas, numpy.
+📊 Résumé des résultats (jeu de TEST : 81 081 flux)
+Après suppression de 11 249 doublons exacts et 128 lignes avec valeurs NaN/inf, le jeu final contient 405 401 flux (BENIGN : 275 439, DDoS : 128 014, Bot : 1 948).
+ModèleF1-macro (CV)F1-macro (TEST)Rappel BotFPR (BENIGN)
+Temps d'inférenceRandomForest0.97690.98340.98970.0007 (38)0.2571 s
+MLP0.90080.91070.64360.0023 (125)0.2604 s
+LogisticRegression0.62360.62391.00000.2628 (14 478)0.0188 s
+PR-AUC macro (RandomForest) : 0.9845 (BENIGN : 0.9999, Bot : 0.9535, DDoS : 1.0000).
+Audit anti-raccourci : le retrait de Destination Port (variable n°1 en importance) maintient un rappel Bot de 0.9923.
+📚 Références
+Sharafaldin, I., Lashkari, A. H., & Ghorbani, A. A. (2018). Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (CIC-IDS2017, UNB).
+Documentation officielle : scikit-learn, pandas, numpy.
